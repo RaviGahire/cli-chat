@@ -1,10 +1,31 @@
+
 import net from 'node:net';
 import process from 'node:process';
 
-const port = 3000 || 4000;
+const socket = net.createConnection({
+  host: '127.0.0.1',
+  port: 4000,
+});
 
-const socket = net.createServer();
+socket.on('connect', () => {
+  console.log('Connected to server');
 
-socket.listen(port, '0.0.0.0', () => {
-  console.log(`Server is runing on port:${port}`);
+  process.stdout.write('Enter message: ');
+});
+
+process.stdin.on('data', (data) => {
+  socket.write(data);
+});
+
+socket.on('data', (chunk) => {
+  console.log('Server:', chunk.toString());
+});
+
+socket.on('end', () => {
+  console.log('Server disconnected');
+  process.exit();
+});
+
+socket.on('error', (err) => {
+  console.log('Connection error:', err.message);
 });
