@@ -23,7 +23,8 @@
     "format:check": "prettier . --check"
   },
   "dependencies": {
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10"
   },
   "devDependencies": {
     "prettier": "^3.10.2"
